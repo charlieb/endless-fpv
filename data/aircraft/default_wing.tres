@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="FixedWingParams" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/simulation/flight/FixedWingParams.gd" id="1_fw"]
+
+[resource]
+script = ExtResource("1_fw")
+mass_kg = 1.42
+wing_area_m2 = 0.23
+wing_span_m = 1.25
+mean_chord_m = 0.20
+inertia_diagonal = Vector3(0.052, 0.072, 0.092)
+cl_zero = 0.18
+cl_alpha = 4.8
+stall_alpha_deg = 16.5
+cd_parasitic = 0.022
+induced_drag_k = 0.042
+side_force_cy_beta = -0.38
+stall_pitch_drop_gain = 1.35
+stall_wing_drop_gain = 0.85
+max_thrust_n = 21.5
+prop_wash_factor = 0.35
+max_roll_rate_dps = 420.0
+max_pitch_rate_dps = 260.0
+max_yaw_rate_dps = 160.0
+angular_response_gain = 12.0
+weathervane_pitch_gain = 2.4
+weathervane_yaw_gain = 2.8
+adverse_yaw_factor = 0.12
+coordinated_turn_gain = 0.65
+crash_impact_speed_mps = 7.5

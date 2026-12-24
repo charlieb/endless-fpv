@@ -1,0 +1,21 @@
+# Godot 4+ specific ignores
+.godot/
+*.translation
+export.cfg
+
+# Imported resources (regenerated automatically)
+*.import
+
+# Release build outputs
+/dist/
+
+# Mono / C# (if added later)
+.mono/
+data_*/
+mono_crash.*.json
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~

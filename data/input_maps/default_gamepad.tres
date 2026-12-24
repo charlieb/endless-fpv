@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="InputProfile" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/input/InputProfile.gd" id="1_ip"]
+
+[resource]
+script = ExtResource("1_ip")
+profile_name = &"gamepad_mode2"
+deadzone = 0.06
+roll_expo = 0.30
+pitch_expo = 0.30
+yaw_expo = 0.22
+roll_rate_scale = 1.0
+pitch_rate_scale = 1.0
+yaw_rate_scale = 1.0
+throttle_min_idle = 0.0
+roll_axis = 2
+pitch_axis = 3
+throttle_axis = 1
+yaw_axis = 0
+assist_switch_axis = 4
+invert_roll = false
+invert_pitch = true
+invert_throttle = true
+invert_yaw = false
+invert_assist_switch = false
