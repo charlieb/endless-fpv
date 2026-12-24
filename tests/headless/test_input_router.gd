@@ -79,7 +79,7 @@ func run() -> int:
 		if rc_tres.roll_axis != JOY_AXIS_LEFT_X or rc_tres.yaw_axis != JOY_AXIS_RIGHT_X or rc_tres.throttle_axis != JOY_AXIS_TRIGGER_LEFT or rc_tres.assist_switch_axis != JOY_AXIS_TRIGGER_RIGHT or not rc_tres.invert_pitch:
 			push_error("FAIL: default_rc_tx.tres axis/inversion mapping incorrect.")
 			passed = false
-		if gp_tres.roll_axis != JOY_AXIS_RIGHT_X or not gp_tres.invert_throttle or not gp_tres.invert_pitch:
+		if gp_tres.roll_axis != JOY_AXIS_RIGHT_X or not gp_tres.invert_throttle or gp_tres.invert_pitch:
 			push_error("FAIL: default_gamepad.tres Mode 2 axis/inversion mapping incorrect.")
 			passed = false
 

@@ -29,7 +29,9 @@ extends Resource
 
 @export_group("Axis Inversion")
 @export var invert_roll: bool = false
-@export var invert_pitch: bool = true
+## Pulling the pitch stick back should pitch the nose up (real-plane behavior);
+## standard gamepads report the Y axis positive-when-down, so no inversion is needed.
+@export var invert_pitch: bool = false
 @export var invert_throttle: bool = true
 @export var invert_yaw: bool = false
 @export var invert_assist_switch: bool = false

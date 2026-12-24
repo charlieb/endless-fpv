@@ -59,7 +59,7 @@ func _build_ui() -> void:
 	_settings_box.add_child(controller_btn)
 
 	_pitch_check = CheckBox.new()
-	_pitch_check.text = "Invert pitch (pull back = nose up)"
+	_pitch_check.text = "Invert pitch axis"
 	_pitch_check.add_theme_font_size_override("font_size", 18)
 	_pitch_check.add_theme_color_override("font_color", COLOR_BODY)
 	_pitch_check.toggled.connect(_on_pitch_inversion_toggled)
@@ -97,7 +97,7 @@ func _refresh_status() -> void:
 		% [
 			profile.sensitivity,
 			profile.deadzone,
-			"inverted (pull back = up)" if profile.invert_pitch else "normal"
+			"inverted (push forward = up)" if profile.invert_pitch else "pull back = up (real plane)"
 		]
 	)
 	if _pitch_check != null:

@@ -116,8 +116,8 @@ func run() -> int:
 	elif fallback.profile_name != &"gamepad_mode2":
 		push_error("FAIL: load_profile fallback did not return the shipped default gamepad profile.")
 		passed = false
-	elif not fallback.invert_pitch:
-		push_error("FAIL: Default gamepad pitch inversion must be enabled (real-plane pull-back = nose up).")
+	elif fallback.invert_pitch:
+		push_error("FAIL: Default gamepad pitch must not be inverted (pull-back = nose up requires invert_pitch = false).")
 		passed = false
 
 	# Cleanup test file.
