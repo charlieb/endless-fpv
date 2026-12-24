@@ -6,6 +6,7 @@ extends PanelContainer
 ## `ControllerCalibration` math, then saves a calibrated gamepad `InputProfile`.
 
 signal calibration_finished(profile: InputProfile)
+signal completed
 signal cancelled
 
 const CALIBRATED_GAMEPAD_PROFILE_PATH: String = "user://input_maps/gamepad_calibrated.tres"
@@ -106,6 +107,7 @@ func start() -> bool:
 	_calib.device_id = _device_id
 	_device_label.text = "Device: %s (id %d)" % [Input.get_joy_name(_device_id), _device_id]
 	_continue_btn.disabled = false
+	_continue_btn.text = "Continue"
 	_summary_label.text = ""
 	_enter_phase(Phase.CENTER)
 	return true
@@ -152,7 +154,8 @@ func _enter_phase(phase: int) -> void:
 		Phase.LEFT_STICK:
 			_set_prompt("Move the LEFT stick slowly to all four corners (full extents),\nthen press Continue.")
 		Phase.RIGHT_STICK:
-			_set_prompt("Move the RIGHT stick slowly to all four corners (full extents),\nthen press Continue.")
+			_continue_btn.text = "Complete"
+			_set_prompt("Move the RIGHT stick slowly to all four corners (full extents),\nthen press Complete.")
 		Phase.DONE:
 			_finish()
 
@@ -164,7 +167,9 @@ func _on_continue() -> void:
 		Phase.LEFT_STICK:
 			_enter_phase(Phase.RIGHT_STICK)
 		Phase.RIGHT_STICK:
-			_enter_phase(Phase.DONE)
+			_finish()
+		Phase.DONE:
+			_finish()  # Retry after a failed save.
 		_:
 			pass
 
@@ -184,7 +189,6 @@ func _finish() -> void:
 		JOY_AXIS_LEFT_X
 	)
 	var save_err: Error = save_profile(profile)
-	_continue_btn.disabled = true
 
 	if save_err == OK:
 		_set_prompt("Calibration complete.")
@@ -193,8 +197,9 @@ func _finish() -> void:
 			% [profile.sensitivity, str(_base_profile.sensitivity), profile.deadzone, CALIBRATED_GAMEPAD_PROFILE_PATH]
 		)
 		calibration_finished.emit(profile)
+		completed.emit()
 	else:
-		_summary_label.text = "Save failed (error %d)." % save_err
+		_summary_label.text = "Save failed (error %d). Press Complete to retry." % save_err
 
 
 func _set_prompt(text: String) -> void:

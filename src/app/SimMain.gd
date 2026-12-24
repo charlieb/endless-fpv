@@ -9,6 +9,7 @@ const DEFAULT_SPAWN_VELOCITY := Vector3(0.0, 0.0, -24.0)
 const DEFAULT_CAMERA_OFFSET := Vector3(0.0, 0.12, -0.35)
 const DEFAULT_CAMERA_UPTILT_DEG: float = -2.0
 const DEFAULT_SUN_ROTATION_DEG := Vector3(-34.0, 32.0, 0.0)
+const MAIN_MENU_SCENE_PATH: String = "res://src/ui/MainMenu.tscn"
 
 @export_file("*.tres") var aircraft_preset_path: String = DEFAULT_AIRCRAFT_PRESET_PATH
 @export_file("*.tres") var assist_preset_path: String = DEFAULT_ASSIST_PRESET_PATH
@@ -132,11 +133,14 @@ func _build_scene_nodes() -> void:
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		var key_ev := event as InputEventKey
-		if key_ev.pressed and not key_ev.echo and key_ev.keycode == KEY_N:
-			if world_manager != null:
-				world_manager.regenerate_world(_terrain_params)
-				_sync_spawn_from_terrain()
-			reset_aircraft()
+		if key_ev.pressed and not key_ev.echo:
+			if key_ev.keycode == KEY_N:
+				if world_manager != null:
+					world_manager.regenerate_world(_terrain_params)
+					_sync_spawn_from_terrain()
+				reset_aircraft()
+			elif key_ev.keycode == KEY_ESCAPE:
+				get_tree().change_scene_to_file(MAIN_MENU_SCENE_PATH)
 
 
 func _sync_spawn_from_terrain() -> void:

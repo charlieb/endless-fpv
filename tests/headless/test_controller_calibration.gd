@@ -116,6 +116,9 @@ func run() -> int:
 	elif fallback.profile_name != &"gamepad_mode2":
 		push_error("FAIL: load_profile fallback did not return the shipped default gamepad profile.")
 		passed = false
+	elif not fallback.invert_pitch:
+		push_error("FAIL: Default gamepad pitch inversion must be enabled (real-plane pull-back = nose up).")
+		passed = false
 
 	# Cleanup test file.
 	var abs_test_path: String = ProjectSettings.globalize_path(TEST_CALIBRATED_PATH)
